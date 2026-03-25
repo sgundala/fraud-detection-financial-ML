@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: fraud-ml-postgres
+    environment:
+      POSTGRES_USER: ml_admin
+      POSTGRES_PASSWORD: ml_secure_2024
+      POSTGRES_DB: ML
+    ports:
+      - "5433:5432"
+    volumes:
+      - fraud_pg_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ml_admin -d ML"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  fraud_pg_data:
